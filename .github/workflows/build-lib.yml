@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       release-tag:
-        description: 'git tag of the inchi release (e.g., v1.07.4, v1.07.5)'
+        description: 'git tag of the inchi release (v1.07.5 or later)'
         required: true
         type: string
 
