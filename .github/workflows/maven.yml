@@ -13,21 +13,28 @@ jobs:
       matrix:
         # test against latest update of each major Java version:
         java: [ 8, 11, 17, 21, 25]
-        # test against major operating systems
-        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
+        # Native x86-64 and ARM64 GitHub-hosted runners
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-latest, macos-15-intel]
+        exclude:
+          # Zulu's Windows ARM64 JDKs start at Java 17.
+          - os: windows-11-arm
+            java: 8
+          - os: windows-11-arm
+            java: 11
     name: Java ${{ matrix.java }} on ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/cache@v6
         with:
           path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-maven-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
-            ${{ runner.os }}-maven-
+            ${{ runner.os }}-${{ runner.arch }}-maven-
       - name: Setup java
         uses: actions/setup-java@v5
         with:
           java-version: ${{ matrix.java }}
           distribution: 'zulu'
+          architecture: ${{ case(runner.arch == 'ARM64', 'aarch64', 'x64') }}
       - name: Build with Maven
         run: mvn -B clean package
