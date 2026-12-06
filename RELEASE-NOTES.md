@@ -1,5 +1,9 @@
 # JNA-InChI Release Notes
 
+## 1.4.0 (2026-12-06)
+* Support for Windows on ARM64 [@iclkevin]
+* Fixed SMILES conversion treating triple bonds as single bonds. Most tested structures still produced the expected InChI.
+
 ## 1.3.1 (2025-02-16)
 * Updated to InChI 1.07.2
 
