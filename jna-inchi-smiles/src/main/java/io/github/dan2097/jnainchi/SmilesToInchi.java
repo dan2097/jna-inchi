@@ -153,6 +153,7 @@ public class SmilesToInchi {
       case TRIPLE:
       case QUADRUPLE:
         type = InchiBondType.TRIPLE;
+        break;
       default:
         type = InchiBondType.SINGLE;
         break;
