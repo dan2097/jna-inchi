@@ -35,10 +35,12 @@ jobs:
         with:
           name: libinchi-macos-x86-64
           path: inchi-x86-64-build/INCHI-1-SRC/INCHI_API/libinchi/src/lib/libinchi.dylib
+          if-no-files-found: error
       
       - name: Upload aarch64 Artifacts
         uses: actions/upload-artifact@v7
         with:
           name: libinchi-macos-aarch64
           path: inchi-aarch64-build/INCHI-1-SRC/INCHI_API/libinchi/src/lib/libinchi.dylib
+          if-no-files-found: error
 
