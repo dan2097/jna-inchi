@@ -19,6 +19,7 @@ package io.github.dan2097.jnainchi;
 
 import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 public enum InchiFlag {
 
@@ -119,7 +120,13 @@ public enum InchiFlag {
     return super.toString();
   }
   
-  private static HashMap<String, InchiFlag> map;
+  private static final Map<String, InchiFlag> map = new HashMap<>();
+
+  static {
+    for (InchiFlag flag : values()) {
+      map.put(flag.toString().toLowerCase(Locale.ROOT), flag);
+    }
+  }
 
   /**
    * Get a flag from a string, case insensitive.
@@ -132,12 +139,6 @@ public enum InchiFlag {
   public static InchiFlag getFlagFromName(String name) {
     if (name == null) {
       return null;
-    }
-    if (map == null) {
-      map = new HashMap<>();
-      for (InchiFlag item : values()) {
-        map.put(item.toString().toLowerCase(Locale.ROOT), item);
-      }
     }
     return map.get(name.toLowerCase(Locale.ROOT));
   }
