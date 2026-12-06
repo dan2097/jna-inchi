@@ -117,11 +117,10 @@
   </build>
   <profiles>
     <profile>
-      <!-- RInChI has no Windows ARM64 binary; continue running InChI tests. -->
-      <id>skip-rinchi-tests-windows-aarch64</id>
+      <!-- RInChI has no ARM64 binaries; continue running InChI tests. -->
+      <id>skip-rinchi-tests-aarch64</id>
       <activation>
         <os>
-          <family>windows</family>
           <arch>aarch64</arch>
         </os>
       </activation>
